@@ -1,5 +1,3 @@
-# Algorithms and accuracy
-
 Every calculation in Sidralune is based on published methods. This page lists them by area, with the accuracy you can expect and the references. It is meant for users who want to know how far to trust a number, and for contributors.
 
 ## Contents
