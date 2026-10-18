@@ -1,5 +1,3 @@
-# Getting started
-
 This page takes you from a fresh download to a working setup: building or running Sidralune, telling it where you observe, downloading the catalogues, describing your equipment and trying the simulated observatory.
 
 ## Contents
