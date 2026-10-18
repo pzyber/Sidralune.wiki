@@ -2,7 +2,7 @@
 
 **Getting going**
 - [Getting started](Getting-Started)
-- [The user interface](User-Interface)
+- [The user interface](The-User-Interface)
 - [Settings](Settings)
 - [Data and catalogues](Data-and-Catalogs)
 
