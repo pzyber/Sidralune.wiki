@@ -1,5 +1,3 @@
-**[Home](Home.md)**
-
 **Getting going**
 - [Getting started](Getting-Started.md)
 - [The user interface](User-Interface.md)
