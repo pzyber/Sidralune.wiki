@@ -1,36 +1,36 @@
-**[Home](Home)**
+**[Home](Home.md)**
 
 **Getting going**
-- [Getting started](Getting-Started)
-- [The user interface](The-User-Interface)
-- [Settings](Settings)
-- [Data and catalogues](Data-and-catalogues)
+- [Getting started](Getting-Started.md)
+- [The user interface](User-Interface.md)
+- [Settings](Settings.md)
+- [Data and catalogues](Data-and-Catalogs.md)
 
 **Planning and observing**
-- [Tonight](Tonight)
-- [Sky chart](Sky-Chart)
-- [Observation planning](Observation-Planning)
-- [Observatory and devices](Observatory-and-Devices)
-- [Sequencer](Sequencer)
+- [Tonight](Tonight.md)
+- [Sky chart](Sky-Chart.md)
+- [Observation planning](Observation-Planning.md)
+- [Observatory and devices](Observatory-and-Devices.md)
+- [Sequencer](Sequencer.md)
 
 **Imaging and processing**
-- [Deep-sky stacking](Deep‐sky-stacking)
-- [Image processing](Image-Processing)
-- [Planetary, lunar and solar](Planetary,-lunar-and-solar-imaging)
+- [Deep-sky stacking](Deep-Sky-Stacking.md)
+- [Image processing](Image-Processing.md)
+- [Planetary, lunar and solar](Planetary-Lunar-Solar.md)
 
 **Science**
-- [Astrometry and framing](Astrometry-and-Framing)
-- [Photometry and exoplanets](Photometry-and-Exoplanets)
-- [Spectroscopy](Spectroscopy)
-- [Solar system](Solar-System)
-- [Radio astronomy](Radio-Astronomy)
-- [Databases and citizen science](Databases-and-Citizen-Science)
-- [Scripting and data analysis](Scripting-and-Data-Analysis)
+- [Astrometry and framing](Astrometry-and-Framing.md)
+- [Photometry and exoplanets](Photometry-and-Exoplanets.md)
+- [Spectroscopy](Spectroscopy.md)
+- [Solar system](Solar-System.md)
+- [Radio astronomy](Radio-Astronomy.md)
+- [Databases and citizen science](Databases-and-Citizen-Science.md)
+- [Scripting and data analysis](Scripting-and-Data-Analysis.md)
 
 **Reference**
-- [File formats](File-Formats)
-- [Command-line options](Command‐line-options)
-- [Keyboard shortcuts](Keyboard-Shortcuts)
-- [Algorithms and accuracy](Algorithms-and-Accuracy)
-- [Troubleshooting and FAQ](Troubleshooting-and-FAQ)
-- [Glossary](Glossary)
+- [File formats](File-Formats.md)
+- [Command-line options](Command-Line-Options.md)
+- [Keyboard shortcuts](Keyboard-Shortcuts.md)
+- [Algorithms and accuracy](Algorithms-and-Accuracy.md)
+- [Troubleshooting and FAQ](Troubleshooting-and-FAQ.md)
+- [Glossary](Glossary.md)
