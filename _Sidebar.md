@@ -4,7 +4,7 @@
 - [Getting started](Getting-Started)
 - [The user interface](The-User-Interface)
 - [Settings](Settings)
-- [Data and catalogues](Data-and-Catalogs)
+- [Data and catalogues](Data-and-catalogues)
 
 **Planning and observing**
 - [Tonight](Tonight)
