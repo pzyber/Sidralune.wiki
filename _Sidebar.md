@@ -29,7 +29,7 @@
 
 **Reference**
 - [File formats](File-Formats)
-- [Command-line options](Command-Line-Options)
+- [Command-line options](Command‐line-options)
 - [Keyboard shortcuts](Keyboard-Shortcuts)
 - [Algorithms and accuracy](Algorithms-and-Accuracy)
 - [Troubleshooting and FAQ](Troubleshooting-and-FAQ)
