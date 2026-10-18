@@ -16,7 +16,7 @@
 **Imaging and processing**
 - [Deep-sky stacking](Deep‐sky-stacking)
 - [Image processing](Image-Processing)
-- [Planetary, lunar and solar](Planetary-Lunar-Solar)
+- [Planetary, lunar and solar](Planetary,-lunar-and-solar-imaging)
 
 **Science**
 - [Astrometry and framing](Astrometry-and-Framing)
