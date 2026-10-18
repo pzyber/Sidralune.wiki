@@ -14,7 +14,7 @@
 - [Sequencer](Sequencer)
 
 **Imaging and processing**
-- [Deep-sky stacking](Deep-Sky-Stacking)
+- [Deep-sky stacking](Deep‐sky-stacking)
 - [Image processing](Image-Processing)
 - [Planetary, lunar and solar](Planetary-Lunar-Solar)
 
