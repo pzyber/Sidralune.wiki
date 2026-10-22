@@ -77,6 +77,9 @@ Use **Mirror** for a star diagonal and **Invert** for a Newtonian. See [Sky char
 
 ## Equipment
 
+**A button says "No telescope connected" (or camera, focuser, guider, dome).**
+That action needs the named device and none of that kind is connected. Connect it in **Observatory → Equipment** (or click **Connect PHD2** for the guider), or click **Connect simulated observatory** to try the feature without hardware.
+
 **My ASCOM device is not in the list.**
 Install the ASCOM Platform and the driver, then click **ASCOM…** in the device's row to pick it in the ASCOM Chooser. If Sidralune says the platform is not installed, reinstall it from ascom-standards.org.
 
@@ -99,6 +102,9 @@ Each of the three frames must plate solve. Point at a part of the sky away from 
 
 **Solving fails.**
 See [When solving fails](Astrometry-and-framing#when-solving-fails). The most common causes are a wrong scale (focal length or pixel size), too few stars, and using the local catalogue for a narrow field.
+
+**A blind solve takes minutes.**
+Without hints the solver searches the whole sky. Enter a rough **Hint RA** / **Hint Dec** (a few degrees off is fine) or the **Scale**, and it usually solves in about a second.
 
 **ASTAP is not found.**
 Install ASTAP in its default folder (`C:\Program Files\astap`) together with one of its star databases.
