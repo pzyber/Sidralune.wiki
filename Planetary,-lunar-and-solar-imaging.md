@@ -44,11 +44,15 @@ The **Pre-process** tab prepares a video for stacking. Click **Open source…** 
 | Orientation | **Rotate deg**, **Flip horizontal**, **Flip vertical** |
 | Field rotation | **Field derotation** (rotate frames to undo alt-az field rotation), **Field derotation measure** (estimate the rotation from the images instead of computing it), **Alt az mount**. Choose the target in **Field derotation target** on the toolbar |
 | Dispersion | **Align RGB channels**: corrects atmospheric dispersion (colour fringes) at low altitude |
-| Levels | **Gain**, **Gamma** |
+| Levels | **Gain**, **Gamma** (also brighten the preview of dim videos) |
 | Quality | **Estimate quality** with **Metric** (Laplacian, Gradient or LocalContrast), **Keep best percent** or **Keep best count**, **Order** (Original or Quality) |
 | Output | **Format** (Ser, Avi, Fits, Tiff, Png, Bmp, Jpeg), **Output bit depth**, **Output folder**, **Output name**, **Max frames per file** (split long videos), **Win jupos naming** and **Planet code** |
 
-Click **Process**. The **Frame quality** plot shows every frame's quality score and which were kept, and a summary toast reports how many frames were written and why others were rejected. If the output is a SER file, it is opened automatically, ready for the Lucky stacking tab.
+Frames are shown as recorded, without the automatic stretch of the deep-sky workspaces, which would turn the black sky around a planet into noise. The same goes for every tab of the Planetary workspace.
+
+Click **Process**. The **Frame quality** plot shows every frame's quality score and which were kept, and a summary toast reports how many frames were written and why others were rejected. Click **Stacking →** to open the result in the Lucky stacking tab (the first file when **Max frames per file** split it; frames saved as images open together). The button waits while a stack is running there.
+
+Pre-process and Lucky stacking each have their own video, so you can pre-process one recording while another is being stacked. While a tab works, its own **Open source…** and start button wait for it, and while a deconvolution runs in Sharpen & deconvolve, **Sharpen →** waits too.
 
 Pre-processing is optional for good videos of planets, but it shrinks files dramatically (a cropped 300 × 300 video instead of full frame), removes bad frames, and is essential for field derotation.
 
@@ -56,7 +60,7 @@ Pre-processing is optional for good videos of planets, but it shrinks files dram
 
 The **Lucky stacking** tab is a lucky-imaging stacker with multi-point alignment.
 
-1. Click **Open source…** (the Pre-process output is already loaded).
+1. Click **Open source…**, or **Stacking →** in the Pre-process tab to bring its result here.
 2. Enter the percentages of frames to stack in **Stack %**, for example `10, 25, 50`; one stack is made for each.
 3. Click **Analyse & stack**.
 
@@ -87,7 +91,7 @@ Stacked planetary images look soft until they are sharpened. Open an image with 
 
 Jupiter rotates once every 9 h 55 min, so features move visibly in a couple of minutes. The **Derotation** tab combines several stacked images taken over 10–30 minutes, which raises the signal-to-noise ratio and allows stronger sharpening.
 
-1. Click **Add images…** and select stacks of the same planet. Each image's time comes from its FITS `DATE-OBS` or from a WinJUPOS-compatible file name (`YYYY-MM-DD-HHMM_T`, see below).
+1. Click **Add images…** and select stacks of the same planet. Each image's time comes from its FITS `DATE-OBS` or from a WinJUPOS-compatible file name (`YYYY-MM-DD-HHMM_T`, see below). The images appear in a list in time order; click one to view it.
 2. Choose the **Planet** (Jupiter, Saturn, Mars or Venus).
 3. Set the **Target time (UTC)**, normally the middle of the series.
 4. Set **Image north angle (°)** if your images are not north-up, and tick **Mirrored** if they are mirror-reversed (taken with a diagonal).
@@ -126,7 +130,7 @@ WinJUPOS identifies images by the time in their file names, in the form `YYYY-MM
 
 ## A complete Jupiter workflow
 
-1. Record five 90-second SER videos in a row with a colour camera.
+1. Record five 90-second SER videos in a row with a colour camera (a [sequence](Sequencer#instructions) with **Record video** in a loop can do this unattended).
 2. **Pre-process** each: Object mode Planetary, Centre object, Reject edge frames, Keep best percent 100, Format Ser, Win jupos naming on.
 3. **Lucky stacking**: Stack % `25`, Ap size 48, Local quality on. **Save stacks…**.
 4. **Derotation**: add the five stacks, planet Jupiter, target time in the middle, **Derotate & stack to target time**, **Save result…**.
