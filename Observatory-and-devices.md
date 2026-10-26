@@ -58,7 +58,7 @@ At the bottom:
 | **Connect simulated observatory** | Connects a simulated mount, camera, focuser, filter wheel, dome and weather station in one go |
 | **Discover Alpaca devices** | Searches the local network for Alpaca servers and adds their devices to the lists |
 | **Add INDI server…** | Connects to an INDI server and adds its devices to the lists |
-| **Disconnect all** | Disconnects every device |
+| **Disconnect all** | Disconnects every device. Available when at least one device is connected |
 
 ### Connecting a device
 
@@ -128,13 +128,13 @@ The **Camera** section has two tabs at the top, **Deep sky** and **Planetary**, 
 |---|---|
 | **Start** | Take the requested number of frames |
 | **Loop** | Continuous preview; frames are not saved. Useful for framing and manual focusing |
-| **Stop** | Abort the current exposure or series |
+| **Stop** | Abort the current exposure or series, or end any other camera work. Available only while something uses the camera |
 
 After each frame the status line shows the number of stars, the half-flux radius (HFR) and FWHM in pixels, the median level and the saved file name. These numbers are the quickest way to judge focus and sky conditions.
 
 The viewer shows every frame the camera takes, not only the ones started here: frames from a running [sequence](Sequencer) and from autofocus appear too, and the status line starts with "Sequence ·" for sequence frames.
 
-The camera can take only one exposure at a time, so only one job may use it: a capture or preview loop, a video recording, **Run autofocus**, **Center** (plate-solve centring), **Start polar alignment**, or a sequence. While one of them runs, the buttons that start the others are disabled and a note under the camera controls (on both tabs) says what is using the camera. **Stop** here ends it, including a video recording, autofocus, centring, polar alignment or a sequence. Switching between **Loop** and **Start** is one exception: the new capture replaces the old one and starts as soon as its current exposure has ended. The other is **Record**, which takes over from **Live view** (but **Live view** does not interrupt a recording).
+The camera can take only one exposure at a time, so only one job may use it: a capture or preview loop, a video recording, **Run autofocus**, **Center** (plate-solve centring), **Start polar alignment**, or a sequence. While one of them runs, the buttons that start the others are disabled and a note under the camera controls (on both tabs) says what is using the camera. **Stop** on either tab ends it, including a video recording, autofocus, centring, polar alignment or a sequence. Switching between **Loop** and **Start** is one exception: the new capture replaces the old one and starts as soon as its current exposure has ended. The other is **Record**, which takes over from **Live view** (but **Live view** does not interrupt a recording).
 
 #### Planetary video
 
@@ -151,7 +151,7 @@ The **Planetary** tab records a SER video for [planetary, lunar and solar imagin
 |---|---|
 | **Record** | Start recording. The viewer shows a frame twice a second, and the status line shows the frame count, the frame rate and the time. From live view, the recording takes over straight away |
 | **Live view** | Show frames with the settings above, without saving them, for framing, focusing and setting the exposure. The status line shows the frame rate, the brightest pixel as a percentage of full scale, how much of the planet is clipped (with a ⚠ when any is), and a **Focus** number with the best value so far: it rises as focus improves, so focus for the highest number |
-| **Stop** | End the recording early (the frames recorded so far are kept and the file is complete), or end live view |
+| **Stop** | End the recording early (the frames recorded so far are kept and the file is complete), end live view, or end any other camera work, like the Deep sky tab's **Stop** |
 | **Open in Planetary** | Open the last recording in **Planetary → Pre-process** |
 
 With the Planetary tab selected, the viewer shows frames as recorded, without the automatic stretch of the Deep sky tab, which would turn the black sky around a planet into noise. Live view counts as camera work: while it runs, the Deep sky tab's capture, autofocus, centring, polar alignment and sequences wait, while the mount controls stay usable. Only **Record** may take over from it. Live view is not started on its own, because a DSLR would be exposing all the time.
@@ -213,7 +213,7 @@ Tips: use an exposure long enough to show 20 or more stars, choose a step that c
 
 ### Mount
 
-The **Mount** section shows the mount's RA, Dec, altitude, azimuth, pier side and state. The arrow buttons move the mount at the selected **Rate**: **Guide 0.5×**, **Centre 8×**, **Find 64×** or **Slew max** (multiples of the sidereal rate).
+The **Mount** section shows the mount's RA, Dec, altitude, azimuth, pier side and state. The arrow buttons move the mount at the selected **Rate**: **Guide 0.5×**, **Centre 8×**, **Find 64×** or **Slew max** (multiples of the sidereal rate). The stop button in the middle of the arrows stops any slew; it is available whenever a telescope is connected, so a slew started from another program can be stopped too.
 
 Type an object name or coordinates in **Go to**, then:
 
@@ -236,7 +236,7 @@ Sidralune uses [PHD2](https://openphdguiding.org) for guiding. In PHD2, choose *
 | **Start guiding** | Starts guiding with the existing calibration |
 | **Calibrate & guide** | Recalibrates, then guides |
 | **Dither** | Moves the guide star by a few pixels and waits for it to settle, so that hot pixels and noise patterns fall on different sky in each frame |
-| **Stop** | Stops guiding |
+| **Stop** | Stops guiding. Available while PHD2 is guiding, calibrating, looping or dithering |
 | **Clear graph** | Clears the error graph |
 
 The **Guiding error** graph plots the RA and Dec corrections in arcseconds. The status line shows the guider state and the RMS error in RA, Dec and total. Total RMS well below your image scale (arcseconds per pixel) means round stars.
