@@ -23,7 +23,7 @@ The **Photometry** workspace measures the brightness of stars in image sequences
 
 ### Frames
 
-Click **Add frames…** to add calibrated images of the field (FITS is best, since it carries the observation time). **Clear** empties the list. Colour raw frames are debayered automatically.
+Click **Add frames…** to add calibrated images of the field (FITS is best, since it carries the observation time). **Remove selected** (or the Delete key) takes out the frames selected in the list, and **Clear** empties it. Colour raw frames are debayered automatically.
 
 Frames that have no WCS in their header are plate solved before measuring, using the first star's position as the hint. Frames without a `DATE-OBS` time are skipped.
 
@@ -42,6 +42,8 @@ Enter **Name**, **RA**, **Dec** (J2000, sexagesimal or decimal), **Cat. mag** (c
 - **Add selected object** adds the object selected in the Sky chart or Planner as a target.
 - **AAVSO comps…** asks for a variable star's name and downloads the AAVSO comparison-star sequence for it (VSP), with V magnitudes and B−V colours, as comparison stars.
 - Type rows directly, or paste them.
+
+**Remove selected** (or the Delete key in the table) removes the selected stars.
 
 ### Aperture settings
 
@@ -74,7 +76,7 @@ Light-travel time across the Earth's orbit changes timings by up to ±8.3 minute
 
 ### Measuring
 
-Click **Measure all frames**. For each frame Sidralune finds each star from its RA/Dec through the WCS, measures it, and computes the target's magnitude against the ensemble of comparison stars: each comparison star gives a zero point (catalogue minus instrumental magnitude), and the zero points are averaged with weights from their errors. A colour-term correction is applied if transformation coefficients are set. Errors include photon noise, sky noise, read noise and the ensemble scatter. The airmass of each frame is recorded.
+Click **Measure all frames**. For each frame Sidralune finds each star from its RA/Dec through the WCS, measures it, and computes the target's magnitude against the ensemble of comparison stars: each comparison star gives a zero point (catalogue minus instrumental magnitude), and the zero points are averaged with weights from their errors. A colour-term correction is applied if transformation coefficients are set. Errors include photon noise, sky noise, read noise and the ensemble scatter. The airmass of each frame is recorded. The aperture settings can be changed while frames are measured: the measurement keeps the settings it started with, and the changes apply to the next one. The frame list and the star table wait until it is done. **Stop** ends the measurement after the frame it is working on; the light curves from the previous measurement are then kept.
 
 The **Light curves** plot shows each target's magnitude over time with error bars, and the check star's in grey. The first target's light curve is loaded into the **Light curve analysis** tab automatically.
 
