@@ -22,7 +22,7 @@ The **Process** workspace turns a linear stacked image into a finished picture, 
 
 ## Layout
 
-The image fills the centre. The toolbar above it has file, undo and display controls. The panel on the right holds collapsible sections, each a group of tools; click a heading to open or close it. Every tool works on the whole image and adds a step to the history.
+The image fills the centre. The toolbar above it has file, undo and display controls. The panel on the right holds collapsible sections, each a group of tools; click a heading to open or close it. Every tool works on the whole image and adds a step to the history. While a tool is working, the other tools and **Open**, **Save as**, **Undo** and **Redo** wait for it, but the tool settings can still be changed: each tool reads its settings when you click it.
 
 ## Opening and saving
 
@@ -39,7 +39,7 @@ Display controls change only what you see, never the data.
 
 | Control | Effect |
 |---|---|
-| **Display** | None (raw values), AutoLinked (automatic stretch, same for all channels), AutoUnlinked (each channel stretched separately, which hides colour casts) or Custom |
+| **Display** | **Auto linked** (automatic stretch, the same for all colours, so the colour balance is kept), **Auto unlinked** (each colour stretched separately, which hides colour casts such as the green of a raw image) or **None** (the values as they are, best for images that are already stretched). It only changes what you see, not the image |
 | **Invert** | Show a negative, useful for spotting faint nebulosity and gradients |
 | **False colour** | Map brightness to a colour scale to reveal gradients and faint structure |
 | **WCS grid** | Draw an RA/Dec grid on plate-solved images |
@@ -191,4 +191,4 @@ Examples:
 
 ## Statistics and plate solving
 
-**Stats** shows the image size, statistics for each channel (minimum, maximum, mean, median, standard deviation, MAD and noise), a star summary (count, FWHM, HFR and eccentricity) and the full FITS header. **Solve** sends the image to [Astrometry](Astrometry-and-framing#plate-solving) for plate solving; solved images can then be annotated, colour-calibrated photometrically and shown with a WCS grid.
+**Stats** shows the image size, statistics for each channel (minimum, maximum, mean, median, standard deviation, MAD and noise), a star summary (count, FWHM, HFR and eccentricity) and the full FITS header. **Solve** plate solves the image without leaving Process, with the solver, search radius and SIP order chosen in [Astrometry → Plate solving](Astrometry-and-framing#plate-solving) and the pointing and scale hints in the image's FITS header. It runs like a tool: the tools, **Open**, **Save as**, **Undo** and **Redo** wait for it. The solution is added to the image as a **Plate solve** step in the history, so the image can then be colour-calibrated photometrically and shown with a WCS grid; **Undo** takes it away again. If no solution is found, a message says so: save the image and open it in Astrometry to try other hints or another solver there. **Solve** itself waits while a tool is working.
