@@ -25,7 +25,7 @@ The **Planetary** workspace processes high-frame-rate videos of the planets, the
 ## Recording tips
 
 - Use a planetary camera and record SER files. SER keeps the full bit depth and a time stamp for every frame. AVI and image sequences also work.
-- Sidralune can record SER videos itself in **Observatory → Imaging → Camera → [Planetary](Observatory-and-devices#planetary-video)** with any ASCOM, Alpaca or INDI camera, and **Open in Planetary** brings the result straight into the Pre-process tab. Those interfaces transfer whole frames, so for the highest frame rates record with the camera maker's software or a dedicated capture program (SharpCap, FireCapture) and open the file here.
+- Sidralune can frame, focus (with **Live view**) and record SER videos itself in **Observatory → Imaging → Camera → [Planetary](Observatory-and-devices#planetary-video)** with any ASCOM, Alpaca or INDI camera, and **Open in Planetary** brings the result straight into the Pre-process tab. Those interfaces transfer whole frames, so for the highest frame rates record with the camera maker's software or a dedicated capture program (SharpCap, FireCapture) and open the file here.
 - Choose a focal ratio of about 5 × the pixel size in micrometres (f/15 for 2.9 µm pixels). **Settings → Equipment** shows the Nyquist focal ratio for your camera.
 - Keep exposures short (2–15 ms) and gain high enough for a histogram around 50–70%.
 - Limit each video to the time the planet takes to rotate noticeably: about 60–90 seconds for Jupiter, 3 minutes for Saturn and Mars. [Derotation](#derotation) lets you combine several such videos.
@@ -49,6 +49,8 @@ The **Pre-process** tab prepares a video for stacking. Click **Open source…** 
 | Output | **Format** (Ser, Avi, Fits, Tiff, Png, Bmp, Jpeg), **Output bit depth**, **Output folder**, **Output name**, **Max frames per file** (split long videos), **Win jupos naming** and **Planet code** |
 
 Frames are shown as recorded, without the automatic stretch of the deep-sky workspaces, which would turn the black sky around a planet into noise. The same goes for every tab of the Planetary workspace.
+
+The options can be changed while a run is working: the run keeps the settings it started with, and the changes apply to the next run. The same holds in Lucky stacking.
 
 Click **Process**. The **Frame quality** plot shows every frame's quality score and which were kept, and a summary toast reports how many frames were written and why others were rejected. Click **Stacking →** to open the result in the Lucky stacking tab (the first file when **Max frames per file** split it; frames saved as images open together). The button waits while a stack is running there.
 
@@ -97,7 +99,7 @@ The **Solar & lunar** tab has a separate **Wavelet sharpen** button with fixed s
 
 Jupiter rotates once every 9 h 55 min, so features move visibly in a couple of minutes. The **Derotation** tab combines several stacked images taken over 10–30 minutes, which raises the signal-to-noise ratio and allows stronger sharpening.
 
-1. Click **Add images…** and select stacks of the same planet. Each image's time comes from its FITS `DATE-OBS` or from a WinJUPOS-compatible file name (`YYYY-MM-DD-HHMM_T`, see below). The images appear in a list in time order; click one to view it.
+1. Click **Add images…** and select stacks of the same planet. Each image's time comes from its FITS `DATE-OBS` or from a WinJUPOS-compatible file name (`YYYY-MM-DD-HHMM_T`, see below). The images appear in a list in time order; click one to view it. **Remove selected** (or the Delete key) takes images out again and **Clear list** empties it; the target time follows the images that are left.
 2. Choose the **Planet** (Jupiter, Saturn, Mars or Venus).
 3. Set the **Target time (UTC)**, normally the middle of the series.
 4. Set **Image north angle (°)** if your images are not north-up, and tick **Mirrored** if they are mirror-reversed (taken with a diagonal).
