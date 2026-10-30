@@ -65,7 +65,7 @@ From left to right:
 
 Press **Ctrl+K** (or Ctrl+F, or Ctrl+Shift+P) anywhere, or click the search box. Type a few letters:
 
-- **Objects**: star names (`Vega`), catalogue designations (`M 31`, `NGC 7000`, `IC 434`, `HIP 91262`), planets (`Saturn`), comets and asteroids (`Ceres`, `12P`). Choosing one selects it and centres it in the Sky chart.
+- **Objects**: star names (`Vega`), catalogue designations (`M 31`, `NGC 7000`, `IC 434`, `HIP 91262`, and with the PGC galaxies installed `PGC 2557` or another galaxy name such as `UGC 454`), planets (`Saturn`), comets and asteroids (`Ceres`, `12P`). Choosing one selects it and centres it in the Sky chart.
 - **Coordinates** are not searched in the palette, but the find box on the **Sky** toolbar accepts `hh mm ss +dd mm ss` and centres the chart on that position.
 - **Commands**: every important action of every workspace, for example `stack`, `print finder chart`, `polar alignment`, `new observing list`, `night`, `+1 day`. Each entry shows its category and keyboard shortcut.
 
@@ -108,7 +108,7 @@ If Sidralune hits an unexpected error, it keeps running, shows a toast and write
 
 Anything that takes more than a moment (opening images and videos, loading catalogues, stacking, plate solving, image processing, period searches, online queries, downloads, scripts) runs in the background. The window stays responsive, the task pill shows progress, and a toast appears when the task finishes. You can keep working in other workspaces meanwhile. Tasks that control equipment can be stopped with their **Stop** buttons or with the `Observatory: abort all` command.
 
-A task that works on something you could change runs one at a time: while a plate solve, a processing step, a stacking run, a pre-processing or lucky-stacking run, a photometry measurement or a data download is busy, the buttons that would start another one or change its input (for example **Open image…** and **Solve** during a plate solve) are greyed out, and a message says what is still running. They come back when the task finishes or is stopped (a photometry measurement has its own **Stop** button). Look-ups and recalculations that simply refresh a table or chart (Tonight, the planner, online database queries, ephemerides, satellite passes) never wait: a new request replaces the one still running, so you always see the result of the latest one.
+A task that works on something you could change, or that you start with a button, runs one at a time: while a plate solve, a processing step, a stacking run, a pre-processing or lucky-stacking run, a photometry measurement, a data download, an online database query or a Solar system calculation (an ephemeris, minor body positions, Galilean moon events, occultations, satellite passes) is busy, the buttons that would start another one or change its input (for example **Open image…** and **Solve** during a plate solve) are greyed out, and a message says what is still running. They come back when the task finishes or is stopped (a photometry measurement has its own **Stop** button). Recalculations that follow what you change (Tonight, the planner, previews) never wait: a new one replaces the one still running, so you always see the result of the latest one. The replaced calculation is stopped first, so changing things quickly never leaves several running at once.
 
 ## Night vision mode
 
@@ -129,7 +129,7 @@ For the best result, also turn down your screen's brightness: a red screen at fu
 | Collapsible sections | In the Process workspace, click a section heading to expand or collapse it |
 | Number boxes | Type a value, use the arrows, or scroll with the mouse wheel |
 | Property grids | Option lists (stacking settings, pre-processing, sequence instructions) are edited in a two-column grid of names and values. Option names are split into words, and nested option groups can be expanded |
-| Data grids | Click a column heading to sort, double-click a row to open or select it, Ctrl+click or Shift+click to select several rows |
+| Data grids | Click a column heading to sort (numbers such as magnitudes, angles such as RA and Dec, and times sort by value; empty values come last), double-click a row to open or select it, Ctrl+click or Shift+click to select several rows |
 | Image viewers | Mouse wheel zooms around the cursor, drag pans, **0** fits the image, **1** shows actual pixels. The readout under the image shows pixel coordinates, value and, for plate-solved images, RA and Dec |
 | Plots | Drag a box to zoom in and double-click to reset. In plots that select ranges (light curves, spectra) dragging selects the range instead. Right-click for **Reset zoom**, **Copy image**, **Save as PNG…** and **Export data as CSV…** |
 | Drag and drop | Image viewers accept files dropped from Explorer |
