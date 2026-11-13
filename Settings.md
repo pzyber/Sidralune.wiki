@@ -7,6 +7,7 @@ The **Settings** workspace, at the bottom of the navigation rail, holds everythi
 - [Observer & accounts](#observer--accounts)
 - [Appearance](#appearance)
   - [Languages](#languages)
+- [Colour](#colour)
 - [Data](#data)
 - [About](#about)
 
@@ -136,6 +137,24 @@ Only words change with the language. Numbers are always written with a decimal p
 
 The **Pseudo-language** entry is for testing: it shows every translated text with accents, in brackets and a third longer, so text that is not yet translated, and places where a longer translation would not fit, stand out. To help translate Sidralune into your language, see [CONTRIBUTING.md](https://github.com/pzyber/Sidralune/blob/main/CONTRIBUTING.md#translating-sidralune).
 
+## Colour
+
+How images are shown and how their colour profiles are handled. See [Colour management](Colour-management) for what these mean and how to use them.
+
+| Setting | Meaning |
+|---|---|
+| **Colour management** | Show images through the monitor's colour profile. On by default; off shows the values as they are |
+| **Working profile** | The profile images without one (FITS, raw frames, stacks) are taken to be in. ProPhoto RGB by default; the list has the built-in profiles, those installed in Windows and **Other file…** |
+| **Monitor** | The profile Windows uses for the monitor this window is on, or a note when Windows manages colour on that display itself (HDR or automatic colour management) |
+| **Rendering intent** | How colours are brought onto the monitor and into another profile: **Relative colorimetric** (default), **Perceptual**, **Saturation** or **Absolute colorimetric** |
+| **Image with another profile** | What happens when an opened image's profile differs from the working profile: **Keep its profile** (default), **Convert to the working profile**, **Discard the profile** or **Ask** |
+| **Image without a profile** | **Leave it untagged** (default), **Assign the working profile** or **Ask** |
+| **Saving** | **Embed the image's profile in saved files** (on by default) |
+| **8-bit PNG and JPEG** | **Keep the image's profile** (default) or **Convert to sRGB** (best for the web) |
+| **Proofing profile** | The profile **Proof colours** simulates: sRGB by default, or any installed RGB, CMYK or printer profile |
+| **Proofing intent** | How colours are brought into the proofing profile (Relative colorimetric by default) |
+| **Gamut warning colour** | The colour that marks out-of-gamut pixels (grey by default) |
+
 ## Data
 
 The data manager lists the catalogues, orbit files and ephemerides you can download. Nothing is downloaded until you ask.
@@ -152,11 +171,13 @@ The data manager lists the catalogues, orbit files and ephemerides you can downl
 | Button | Action |
 |---|---|
 | **Download selected** | Downloads and installs the ticked datasets, then loads them |
-| **Update installed** | Downloads fresh copies of everything already installed. Do this every week or two for comets and asteroids |
+| **Update installed** | Downloads fresh copies of everything already installed. Do this every week or two for comets and asteroids. Each dataset is replaced only once its new copy is complete, so a failed or stopped update keeps the installed one; the DE440s ephemeris in use is swapped for the new copy straight away |
 | **Stop** | Ends a download. A dataset that was not completely downloaded is not kept |
 | **Remove selected** | Deletes the ticked datasets. Sidralune falls back to its built-in data |
 | **Open data folder** | Opens `%LOCALAPPDATA%\Sidralune\Data` in Explorer |
 | **Reload catalogs** | Reloads every catalogue from disk, for example after copying files in by hand |
+
+When a server cannot be reached or reports an error, the other datasets are still downloaded and loaded, and a message names each dataset that could not be downloaded and why; those keep their installed copy, so try them again later. A server that fails for a moment is asked once more before giving up, and a dataset with a mirror tries the mirror.
 
 The status line shows which ephemeris and catalogues are loaded. See [Data and catalogues](Data-and-catalogues) for details of each dataset.
 
