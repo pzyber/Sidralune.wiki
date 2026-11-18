@@ -31,7 +31,7 @@ Click **Search**. Results (up to 5000) are sorted by brightness.
 |---|---|
 | Deep-sky objects | Object, type, constellation, RA, Dec, magnitude, size, surface brightness, current altitude, other names |
 | Stars | Star, constellation, RA, Dec, V magnitude, B−V, spectral type, parallax, variable type, current altitude |
-| Constellations | Abbreviation, name, genitive, label position, current altitude |
+| Constellations | Abbreviation, name (in the interface language, with the IAU name beside it when they differ), genitive, label position, current altitude |
 
 Double-click a row to show it in the Sky chart. Select rows (Ctrl or Shift for several) and click **Add to plan** to add them to the active [observing list](Observation-planning). **CSV…** exports the results.
 
@@ -124,4 +124,4 @@ The **Amateur science** tab lists 24 projects where amateur observations are use
 | Ephemeris comparison | JPL Horizons |
 | Online plate solving | nova.astrometry.net |
 
-All queries run in the background, and Sidralune identifies itself to the services with a `Sidralune/0.6.0` user agent. Only what each query needs is sent: names, coordinates or ADQL text, and for astrometry.net the image being solved and your API key.
+All queries run in the background, and Sidralune identifies itself to the services with a `Sidralune/0.7.0` user agent. Only what each query needs is sent: names, coordinates or ADQL text, and for astrometry.net the image being solved and your API key.
