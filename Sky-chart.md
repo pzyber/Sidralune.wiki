@@ -153,7 +153,7 @@ The **Limiting magnitude** submenu sets the faintest stars shown (4.0 to 12.0) a
 
 The value chosen in **Layers → Limiting magnitude** (6.5 by default) is the faintest star magnitude shown for the whole sky. With **Deeper when zoomed in** ticked (the default), the limit grows by about 2.2 magnitudes for every tenfold zoom, so the chart always has a useful number of stars without clutter. Below a 1° field it grows faster, so at the narrowest field (36″) every star in the installed catalogue is shown, whatever limit you chose. Untick it to keep exactly the chosen limit at every zoom. The limit in use is shown in the caption at the bottom of the chart.
 
-Deep-sky objects have their own limit, and their labels appear progressively as you zoom in. With the PGC galaxies installed (**Settings → Data**), galaxies that are not NGC/IC objects appear once the field is 15° or narrower. With the PGC galaxy magnitudes installed too, those within the deep-sky magnitude limit are shown, brightest first; galaxies at least a third of the field width in arcminutes across (5′ at 15°) are shown as well, which covers those without a magnitude. They are labelled with their PGC number below 3°. Comets and asteroids are shown down to about two magnitudes fainter than the star limit (at most magnitude 15).
+Deep-sky objects have their own limit, and their labels appear progressively as you zoom in. With the PGC galaxies installed (**Settings → Data**), galaxies that are not NGC/IC objects appear once the field is 15° or narrower. With the PGC galaxy magnitudes installed too, those within the deep-sky magnitude limit are shown, brightest first; galaxies at least a third of the field width in arcminutes across (5′ at 15°) are shown as well, which covers those without a magnitude. They are labelled with their PGC number below 3°. Comets and asteroids are shown down to about two magnitudes fainter than the star limit (at most magnitude 15). The one you have selected is always shown, however faint.
 
 ## What is drawn and how
 
@@ -162,7 +162,7 @@ Deep-sky objects have their own limit, and their labels appear progressively as 
 - **Planets** are drawn at their apparent size once it is larger than a dot; Saturn gets its rings.
 - **Moons** of Mars, Jupiter, Saturn, Uranus, Neptune and Pluto appear when the field is narrower than 3°, at their current places around the planet (see [Planets' moons](#planets-moons)). Click a moon to select it, as any other object.
 - **The Moon** is drawn with its correct phase and orientation; the Sun at its true size.
-- **Comets** are drawn with a short tail pointing away from the Sun, **asteroids** as small crosses, both labelled when bright enough or when you zoom in. They come from the installed MPC files, the four built-in asteroids, and anything you added in the [Solar system](Solar-system#minor-bodies) workspace.
+- **Comets** are drawn with a short tail pointing away from the Sun, **asteroids** as small crosses, both labelled when bright enough or when you zoom in. A selected comet or asteroid is always drawn and labelled, at its place at the chart's time, and the selection marker moves with it. They come from the installed MPC files, the four built-in asteroids, and anything you added in the [Solar system](Solar-system#minor-bodies) workspace, and appear as soon as they are loaded or added.
 - **Milky Way** is shaded along the galactic plane at night.
 - **Telescope position** is a crosshair at the connected mount's current pointing.
 - In planetarium mode during the day, the sky is coloured by the Sun's altitude and fainter stars fade out, as in reality.
@@ -245,7 +245,7 @@ Changing the time here changes it for the whole program; see [Time](The-user-int
 
 ## Printing finder charts
 
-In Planetarium and Atlas modes, click the printer button to open a print preview of the current view. (On the Chart tab, it prints the star chart instead: see [Printing and saving the star chart](#printing-and-saving-the-star-chart).) The printed chart:
+In Planetarium and Atlas modes, click the printer button to open a [print preview](#the-print-preview) of the current view. (On the Chart tab, it prints the star chart instead: see [Printing and saving the star chart](#printing-and-saving-the-star-chart).) The printed chart:
 
 - uses a black-on-white print palette that saves ink and reads well under a red torch,
 - is rendered at three times screen resolution for crisp output,
@@ -254,6 +254,20 @@ In Planetarium and Atlas modes, click the printer button to open a print preview
 - includes field-of-view circles and rectangles, comets and asteroids, and any mirror or invert setting.
 
 Typical use: select the target, choose **Finder (5°)** for a finder chart and **Eyepiece** for a detailed chart, switch to **Atlas** mode, set mirror or invert to match your telescope, and print both.
+
+### The print preview
+
+Both the finder chart and the star chart open in Sidralune's print preview, which shows the pages exactly as they will be printed. It opens at once and shows **Preparing the preview…** while the pages are drawn, which takes about a second for a chart.
+
+| Control | What it does |
+|---|---|
+| **Print** | Prints the pages and closes the preview (Ctrl+P). For a finder chart it is **Print…**, which first opens the print dialog to pick the printer; for the star chart the printer was picked before the preview |
+| Zoom out, zoom in | Steps from 25 % to 400 % (− and +, or Ctrl+mouse wheel). When zoomed in, drag the page or use the scroll bars to move around |
+| **Fit to window** | Fits the whole page (or both pages) in the window (0) |
+| Previous, next page, **Two pages** | Shown when there is more than one page: move between pages (Page Up, Page Down) or show two side by side |
+| **Close** | Closes the preview without printing (Esc) |
+
+The preview follows the app's colours. In night mode (Ctrl+Shift+N also works in the preview) the page is shown as red lines and text on dark paper, like the Sky chart at night, so checking a chart at the telescope does not spoil your dark adaptation. The printed page is black on white either way.
 
 ## Exporting images
 
