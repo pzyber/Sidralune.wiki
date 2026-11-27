@@ -68,10 +68,15 @@ The next 30 events over the coming weeks:
 - Moon phases (new, first quarter, full, last quarter),
 - conjunctions of the planets with the Sun (inferior and superior conjunctions for Mercury and Venus), oppositions of the outer planets and greatest elongations of Mercury and Venus,
 - lunar perigee and apogee,
-- the next lunar and solar eclipses within about a year,
+- the next lunar and solar eclipses within about a year, as seen from your site (see below),
 - peaks of the major meteor showers within 90 days, with their ZHR.
 
-The list starts at the time shown in the header, so it moves with the time you set like the other cards. While the time runs on its own, it is refreshed when you come back to Tonight after more than five minutes away. Times are local. For more detail on eclipses, occultations and meteors, see [Solar system](Solar-system).
+Moon phases, planet events, perigee and apogee and meteor shower peaks happen at the same moment everywhere, so they are listed as they are in almanacs. Eclipses depend on where you are, so they are worked out for the active site:
+
+- **Solar eclipses** are listed at the maximum seen from your site, with the type there and how much of the Sun's disc the Moon covers, for example "Partial solar eclipse, 82% of the Sun covered (total elsewhere)". If the Sun rises or sets during the eclipse and the maximum is below the horizon, the time is the sunrise or sunset and the text says "at sunrise" or "at sunset". An eclipse that can't be seen from your site keeps the time of greatest eclipse and says "(not visible from …)". The times are those of the Moon's mean limb, so they can differ by a few seconds from predictions that use the Moon's real profile.
+- **Lunar eclipses** happen at the same moment everywhere, so they are listed at greatest eclipse. The text says whether the Moon sets or rises during the eclipse at your site, or "(not visible from …)" when it is below the horizon the whole time.
+
+The list starts at the time shown in the header, so it moves with the time you set like the other cards. While the time runs on its own, it is refreshed when you come back to Tonight after more than five minutes away. Times are local. For every eclipse in the coming years with its phases, see [Solar system → Eclipses](Solar-system#eclipses); for occultations and meteors, see [Solar system](Solar-system).
 
 ## Jupiter's moons
 
@@ -79,7 +84,7 @@ A live diagram of Io, Europa, Ganymede and Callisto on either side of Jupiter, a
 
 ## Saturn's rings and moons
 
-Saturn with its rings at their present tilt and its brighter moons (Mimas, Enceladus, Tethys, Dione, Rhea, Titan and Iapetus), as seen in a small telescope (north up, east left). The drawing is scaled so the moons out to Titan fit. Iapetus, which can be more than 9′ from Saturn, is often farther out: it is then marked at the edge with an arrowhead pointing towards it and its distance in arcminutes.
+Saturn with its rings at their present tilt and its brighter moons (Mimas, Enceladus, Tethys, Dione, Rhea, Titan and Iapetus), as seen in a small telescope (north up, east left). The drawing is scaled so the moons out to Titan fit. Iapetus, which can be more than 9′ from Saturn, is often farther out: it is then marked at the edge with an arrowhead pointing towards it and its distance in arcminutes. Iapetus never sets the scale, even when it passes in front of or behind Saturn and looks as close as Titan.
 
 The line under the drawing gives the rings' tilt towards us, which side of them shows, and whether they are opening or closing. The tilt goes from 0° (edge-on, last in March 2025) to about 27° and back again every 15 years or so. Opening or closing compares the tilt with a year from now, so the small yearly wobble from the Earth's own orbit doesn't count. The line also names any moon in transit across the disc or hidden behind the planet.
 
