@@ -47,6 +47,13 @@ Open **Settings → Data** to download these. The first seven are recommended an
 | MPCORB | `MPCORB.DAT` | 70 MB (gzip download) | MPC | The complete minor planet orbit file. Asteroids brighter than absolute magnitude H = 15.5 are loaded, which keeps memory use reasonable |
 | Bright satellites | `visual.tle` | 30 KB | CelesTrak | Two-line elements for about 150 visually bright satellites |
 | Space stations | `stations.tle` | 10 KB | CelesTrak | ISS, Tiangong and other crewed stations |
+| World map: land | `ne_50m_land.geojson` | 1.6 MB | Public domain (Natural Earth) | Coastlines and islands at 1:50 million for the [eclipse map](Solar-system#the-eclipse-map), in more detail than the built-in 1:110 million map |
+| World map: lakes | `ne_50m_lakes.geojson` | 0.9 MB | Public domain (Natural Earth) | Lakes and reservoirs for the eclipse map |
+| World map: borders | `ne_50m_admin_0_boundary_lines_land.geojson` | 0.8 MB | Public domain (Natural Earth) | Country borders for the eclipse map |
+| World map: cities and towns | `ne_10m_populated_places_simple.geojson` | 4.9 MB | Public domain (Natural Earth) | About 7,300 populated places, named on the eclipse map by size as you zoom in |
+| World elevation (ETOPO1, 1 arc-minute) | `etopo1.sltg` | 308 MB download, kept smaller | Public domain (NOAA NCEI) | The height of the land everywhere, about 1.85 km apart, so a place clicked on the [eclipse map](Solar-system#the-eclipse-map) gets its elevation without typing it in. Only the parts with land above sea level are kept, well under half of the 467 MB grid; the sea, and the few places on land below sea level, read as sea level. Preparing it after the download takes a little while |
+| Moon's topography (LRO LOLA, 16 pixels per degree) | `lola16.sltg` | 33 MB download, kept as 14 MB | Public domain (NASA PDS) | Heights on the Moon about 1.9 km apart, for the start and end of totality or annularity with the Moon's real edge (the [lunar limb profile](Solar-system#the-moons-real-edge)). Only the band of the Moon that can ever be on its edge is kept. Downloaded from MIT's LOLA archive, or from the PDS Geosciences Node |
+| Moon's topography (LRO LOLA, 64 pixels per degree) | `lola64.sltg` | 531 MB download, kept as 200 MB | Public domain (NASA PDS) | The same about 0.47 km apart, for a more detailed profile; used instead of the 16 pixels per degree one when both are installed |
 
 When a dataset is installed, it replaces the corresponding built-in data. HYG replaces the 114 built-in stars. OpenNGC replaces the built-in NGC, IC and Messier entries; built-in showpieces from other catalogues (Sharpless objects, the Magellanic Clouds and so on) are kept, and any Messier object missing from OpenNGC is added back.
 
@@ -91,6 +98,8 @@ These are only contacted when you use a feature that needs them:
 | AAVSO VSX and VSP | Variable star data and comparison-star sequences |
 | nova.astrometry.net | Online plate solving (needs a free API key) |
 | CelesTrak | Fresh satellite elements |
+
+When CDS cannot be reached, Sesame, SIMBAD and the VizieR star searches for plate solving, colour calibration and occultations go to its mirrors at the CfA (Harvard) and IDIA (South Africa) instead. Until Sidralune is started again they keep using the mirror that answered. VizieR's TAP service (the ADQL queries) has no mirror.
 
 Gaia DR3 fields downloaded for plate solving are cached in `%LOCALAPPDATA%\Sidralune\Cache`, so solving the same field again works offline.
 
