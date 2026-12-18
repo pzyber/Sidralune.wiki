@@ -135,6 +135,8 @@ Mounts that speak the Meade LX200 command set (including OnStep, OnStepX and man
 - a serial port with optional baud rate, for example `COM3:9600`,
 - or a TCP address for Wi-Fi and Ethernet controllers, for example `192.168.0.1:9999`.
 
+Sidralune switches the mount to high precision when it connects. An older mount that stays in low precision gets coordinates to a tenth of a minute of RA and a minute of Dec. Only OnStep reports which side of the pier it is on; for the others, see [Meridian flips](#meridian-flips).
+
 ### Cameras through the makers' SDKs
 
 Sidralune can drive the cameras of many makers itself, through the makers' own SDKs, with no ASCOM driver in between. This is optional. It comes as a separate file, `Sidralune.Devices.Native.dll` beside `Sidralune.exe`, and each maker's DLL goes in a `Native` folder beside it:
@@ -178,7 +180,7 @@ The cameras' USB drivers must be installed too, as for the makers' own programs.
 
 Any DLL can be left out, and so can the plugin: a maker's cameras are then simply not offered, and everything else works as before. Once the device lists are filled, the log (**Log** in the bottom-right corner) has a "Direct camera drivers:" line naming each maker's SDK found, with its version, then the makers whose DLLs are not there, and why any other could not be used, such as a 32-bit DLL in the 64-bit folder ("toupcam.dll is not a 64-bit DLL").
 
-The cameras appear in the Camera and Guide camera rows by name, for example "QHY268C (Native)" or "ZWO ASI585MC (Native)"; two cameras of the same model are told apart as "#2". The list is searched again each time it is opened, so a camera plugged in or pulled out shows without restarting Sidralune; a maker with a camera connected is searched again once that camera is disconnected. The camera your [equipment profile](#equipment-profiles) remembers stays in its row when it is not plugged in, marked "– not found", and **Connect** works once it is plugged in again. An exposure longer than the camera can take is refused rather than cut short. Connected this way, a camera offers:
+The cameras appear in the Camera and Guide camera rows by name, for example "QHY268C (Native)" or "ZWO ASI585MC (Native)"; two cameras of the same model are told apart as "#2". The makers' SDKs are loaded and searched in the background when the Observatory is first opened, so the page answers at once and the cameras appear in their rows a moment later. After that the list is searched again each time it is opened, so a camera plugged in or pulled out shows without restarting Sidralune; a maker with a camera connected is searched again once that camera is disconnected. The camera your [equipment profile](#equipment-profiles) remembers stays in its row when it is not plugged in, marked "– not found", and **Connect** works once it is plugged in again. An exposure longer than the camera can take is refused rather than cut short. Connected this way, a camera offers:
 
 - exposures at its full bit depth, for deep sky and guiding, with the region and binning (ToupTek's cameras, and those sold under the other names, are binned in Sidralune, colour cameras per colour so the image stays a Bayer image; the others bin in the camera), gain, offset where the camera has one, and the camera's model, pixel size and Bayer pattern read from it;
 - the cooler: set point, on and off, power and temperature;
@@ -187,7 +189,7 @@ The cameras appear in the Camera and Guide camera rows by name, for example "QHY
 
 Only one program can use a camera at a time: close the maker's own program, or SharpCap or FireCapture, first. A QHY camera switches between single frames and video by starting again, which takes a moment the first time either is used. An SVBony camera takes each exposure as one frame of its stream, started by the camera's soft trigger where it has one.
 
-The licences of the makers that give one (Atik, Player One and ZWO) are in `Native\licences`, with a `README.txt`. Each DLL belongs to its maker and is not covered by Sidralune's licence.
+A Sidralune that comes with the makers' DLLs has the licences of the makers that give one (Atik, Player One and ZWO) in `Native\licences`. Each DLL belongs to its maker and is not covered by Sidralune's licence.
 
 ### The simulated observatory
 
@@ -221,7 +223,7 @@ The **Camera** section has two tabs at the top, **Deep sky** and **Planetary**, 
 | **Exposure (s)** | Exposure time |
 | **Count** | Number of frames to take |
 | **Frame type** | LIGHT, DARK, FLAT, BIAS or SNAPSHOT. Darks and bias frames are taken with the shutter closed if the camera has one |
-| **Binning** | 1×1 to 4×4 |
+| **Binning** | 1×1 to 4×4. A binning the camera cannot do takes the most it can, and the file name and header say which |
 | **Gain** / **Offset** | Camera gain and offset (−1 leaves the driver's value unchanged) |
 | **Filter** | Filter to use; the list comes from the filter wheel |
 | **Target** | Object name, written into the file name and the FITS `OBJECT` keyword |
@@ -292,6 +294,8 @@ which produces files like `2026-10-18\M 31\LIGHT\M 31_L_180s_20261018-221503_000
 | `$FRAMENR` | Running frame number |
 
 Use `\` to create folders.
+
+A frame is never saved over another. When the pattern gives a name already used (a pattern without `$DATETIME` after Sidralune is restarted, for instance), ` (2)`, ` (3)` and so on is added, as for videos.
 
 ### FITS headers
 
@@ -668,7 +672,7 @@ Which way the error lies depends on whether the camera sees a mirror image (an o
 | **Open** / **Close** | Open or close the shutter or roof |
 | **Slew** | Turn the dome to the **Azimuth** entered (Follow telescope turns off) |
 | **Park** | Park the dome (Follow telescope turns off, so the dome stays parked) |
-| **Follow telescope** | Keeps the dome slit aligned with the telescope as it moves (slaving) |
+| **Follow telescope** | Keeps the dome slit aligned with the telescope as it moves (slaving), also while another workspace is shown. It runs in the background, so a slow dome or mount does not hold up the window |
 
 **Weather & safety** shows the readings of the weather station: temperature, humidity and dew point, cloud cover, wind speed, rain rate, sky quality and sky temperature, and the safety monitor's verdict (**SAFE** or **UNSAFE**). The [sequencer's safety trigger](Sequencer#triggers) uses this to stop imaging, park and close up when conditions turn bad.
 
@@ -679,6 +683,9 @@ Which way the error lies depends on whether the camera sees a mirror image (an o
 ## Meridian flips
 
 German equatorial mounts must flip from one side of the pier to the other after an object crosses the meridian. When an imaging target passes the meridian by a set number of minutes while the mount is on the east side of the pier, the [sequencer's meridian flip trigger](Sequencer#triggers) stops guiding, re-slews to the target (the mount then chooses the other pier side), re-centres by plate solving and then resumes guiding.
+
+- **A mount that does not say which side of the pier it is on** (LX200 mounts other than OnStep, some drivers): the log says so when the sequence starts. Sidralune cannot tell whether such a mount flipped, so a target seen east of the meridian is slewed to again when it has passed the meridian by the set minutes, and once more 10 minutes later, in case the mount's own meridian limit was not reached the first time. A target first seen west of the meridian was slewed to on that side and is not flipped. Set the trigger's minutes to at least the mount's own limit.
+- **A mount whose own meridian limit is later than the trigger's**, and that reports its side, stays on its side when it is slewed to the target again. The log says so, and the flip is tried again every 10 minutes until the mount flips, not before every frame; another target due meanwhile is flipped at once. Set the trigger's minutes to at least the mount's own limit.
 
 ## Commands
 
